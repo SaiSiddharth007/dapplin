@@ -140,7 +140,80 @@ T('act','🏃',['Things I do','मेरे काम','నేను చేస�
 📚|read|पढ़ना|చదవడం
 ✍️|write|लिखना|రాయడం
 🏊|swim|तैरना|ఈత కొట్టడం`),
+T('sea','🐬',['In the sea','समुद्र में','సముద్రంలో'],`
+🐬|dolphin|डॉल्फ़िन|డాల్ఫిన్
+🐋|whale|व्हेल|తిమింగలం
+🦈|shark|शार्क|సొరచేప
+🦀|crab|केकड़ा|పీత
+🐙|octopus|ऑक्टोपस|ఆక్టోపస్
+🐚|shell|शंख|శంఖం
+🦐|prawn|झींगा|రొయ్య
+🌟|starfish|तारा मछली|నక్షత్ర చేప`),
+T('bugs','🕷️',['Tiny creatures','नन्हे जीव','చిట్టి ప్రాణులు'],`
+🪰|fly|मक्खी|ఈగ
+🦟|mosquito|मच्छर|దోమ
+🕷️|spider|मकड़ी|సాలీడు
+🦗|grasshopper|टिड्डा|మిడత
+🐌|snail|घोंघा|నత్త
+🪱|earthworm|केंचुआ|వానపాము
+🦂|scorpion|बिच्छू|తేలు
+🐛|caterpillar|इल्ली|గొంగళి పురుగు`),
+T('wear','👕',['What I wear','मेरे कपड़े','నా దుస్తులు'],`
+👕|shirt|कमीज़|చొక్కా
+👖|trousers|पैंट|ప్యాంటు
+🥻|sari|साड़ी|చీర
+👞|shoes|जूते|బూట్లు
+🧢|cap|टोपी|టోపీ
+🧦|socks|मोज़े|సాక్సులు
+👓|glasses|चश्मा|కళ్ళజోడు
+💍|ring|अँगूठी|ఉంగరం`),
+T('jobs','👨‍🌾',['When I grow up','बड़े होकर','పెద్దయ్యాక'],`
+👨‍⚕️|doctor|डॉक्टर|వైద్యుడు
+👨‍🌾|farmer|किसान|రైతు
+👮‍♂️|police officer|पुलिस अधिकारी|పోలీసు
+👨‍🍳|cook|रसोइया|వంటవాడు
+🧑‍✈️|pilot|पायलट|పైలట్
+👷|builder|राजमिस्त्री|తాపీ మేస్త్రి
+🧑‍🎨|artist|चित्रकार|చిత్రకారుడు
+🧑‍🚒|firefighter|दमकलकर्मी|అగ్నిమాపక సిబ్బంది`),
+T('town','🌉',['Places to go','घूमने की जगहें','వెళ్ళే ప్రదేశాలు'],`
+🏥|hospital|अस्पताल|ఆసుపత్రి
+🏬|market|बाज़ार|మార్కెట్
+🌉|bridge|पुल|వంతెన
+🏖️|beach|समुद्र तट|సముద్ర తీరం
+🚉|railway station|रेलवे स्टेशन|రైల్వే స్టేషన్
+🏞️|river|नदी|నది
+🌲|forest|जंगल|అడవి
+🏪|shop|दुकान|దుకాణం`),
+T('games','🏏',['Games we play','हमारे खेल','మన ఆటలు'],`
+🏏|cricket|क्रिकेट|క్రికెట్
+🪁|kite|पतंग|గాలిపటం
+♟️|chess|शतरंज|చదరంగం
+🏸|badminton|बैडमिंटन|బ్యాడ్మింటన్
+⚽|football|फ़ुटबॉल|ఫుట్‌బాల్
+🏀|basketball|बास्केटबॉल|బాస్కెట్‌బాల్
+🏑|hockey|हॉकी|హాకీ
+🛝|swing|झूला|ఊయల`),
 ];
+export const DAYS: T3[] = `Monday|सोमवार|సోమవారం
+Tuesday|मंगलवार|మంగళవారం
+Wednesday|बुधवार|బుధవారం
+Thursday|गुरुवार|గురువారం
+Friday|शुक्रवार|శుక్రవారం
+Saturday|शनिवार|శనివారం
+Sunday|रविवार|ఆదివారం`.split('\n').map(r => r.split('|') as unknown as T3);
+export const MONTHS: T3[] = `January|जनवरी|జనవరి
+February|फ़रवरी|ఫిబ్రవరి
+March|मार्च|మార్చి
+April|अप्रैल|ఏప్రిల్
+May|मई|మే
+June|जून|జూన్
+July|जुलाई|జూలై
+August|अगस्त|ఆగస్టు
+September|सितंबर|సెప్టెంబర్
+October|अक्टूबर|అక్టోబర్
+November|नवंबर|నవంబర్
+December|दिसंबर|డిసెంబర్`.split('\n').map(r => r.split('|') as unknown as T3);
 export const NUMS: T3[] = `one|एक|ఒకటి
 two|दो|రెండు
 three|तीन|మూడు
@@ -202,6 +275,27 @@ export const TALK: { id: string; pic: string; title: T3; rows: W[] }[] = [
 😔|I am sorry.|मुझे माफ़ कर दो।|నన్ను క్షమించు.
 🏆|You played very well!|तुम बहुत अच्छा खेले!|నువ్వు చాలా బాగా ఆడావు!
 👋|See you tomorrow!|कल मिलेंगे!|రేపు కలుద్దాం!`) },
+{ id: 'shop', pic: '🏪', title: ['At the shop','दुकान पर','దుకాణంలో'], rows: rows(`
+💰|How much is this?|यह कितने का है?|ఇది ఎంత?
+🍌|I want six bananas.|मुझे छह केले चाहिए।|నాకు ఆరు అరటిపండ్లు కావాలి.
+👜|Please give me a bag.|कृपया एक थैला दीजिए।|దయచేసి ఒక సంచి ఇవ్వండి.
+🪙|Here is the money.|यह लीजिए पैसे।|ఇదిగో డబ్బు.
+👍|These are very fresh.|ये बहुत ताज़े हैं।|ఇవి చాలా తాజాగా ఉన్నాయి.
+🙏|Thank you, I will come again.|धन्यवाद, मैं फिर आऊँगा।|ధన్యవాదాలు, మళ్ళీ వస్తాను.`) },
+{ id: 'doc', pic: '🤒', title: ['When I am ill','जब मैं बीमार हूँ','నాకు బాగా లేనప్పుడు'], rows: rows(`
+🤒|I have a fever.|मुझे बुखार है।|నాకు జ్వరం వచ్చింది.
+🦷|My tooth hurts.|मेरे दाँत में दर्द है।|నా పన్ను నొప్పిగా ఉంది.
+👨‍⚕️|Let us go to the doctor.|चलो डॉक्टर के पास चलें।|డాక్టరు దగ్గరికి వెళ్దాం.
+💊|Take this medicine.|यह दवा लो।|ఈ మందు వేసుకో.
+😴|You must rest today.|आज तुम्हें आराम करना है।|ఈ రోజు నువ్వు విశ్రాంతి తీసుకోవాలి.
+😊|I feel better now.|अब मुझे अच्छा लग रहा है।|ఇప్పుడు నాకు బాగుంది.`) },
+{ id: 'road', pic: '🚌', title: ['On the way','रास्ते में','దారిలో'], rows: rows(`
+🚌|Where does this bus go?|यह बस कहाँ जाती है?|ఈ బస్సు ఎక్కడికి వెళ్తుంది?
+🏫|I want to go to school.|मुझे स्कूल जाना है।|నేను బడికి వెళ్ళాలి.
+👉|Turn left here.|यहाँ बाएँ मुड़ो।|ఇక్కడ ఎడమకు తిరుగు.
+🚶|Walk on the side of the road.|सड़क के किनारे चलो।|రోడ్డు పక్కన నడువు.
+🚗|Stop! A car is coming.|रुको! गाड़ी आ रही है।|ఆగు! కారు వస్తోంది.
+🏠|We have reached home.|हम घर पहुँच गए।|మనం ఇంటికి చేరాం.`) },
 ];
 /** Sentence trains: words the child couples together in order. */
 export const SENT: { id: string; title: T3; rows: W[] }[] = [
@@ -217,4 +311,16 @@ export const SENT: { id: string; title: T3; rows: W[] }[] = [
 🌧️|Children play in the rain|बच्चे बारिश में खेलते हैं|పిల్లలు వర్షంలో ఆడుతారు
 👵|Grandmother tells a good story|दादी अच्छी कहानी सुनाती हैं|అమ్మమ్మ మంచి కథ చెబుతుంది
 🌳|Birds live in the tree|पक्षी पेड़ पर रहते हैं|పక్షులు చెట్టు మీద ఉంటాయి`) },
+{ id: 's3', title: ['Sentences about time','समय के वाक्य','సమయం గురించి వాక్యాలు'], rows: rows(`
+🌅|I wake up early every morning|मैं रोज़ सुबह जल्दी उठता हूँ|నేను రోజూ ఉదయం త్వరగా లేస్తాను
+🦷|I brush my teeth two times|मैं दो बार दाँत साफ़ करता हूँ|నేను రెండుసార్లు పళ్ళు తోముకుంటాను
+📚|We will read a story tonight|हम आज रात कहानी पढ़ेंगे|మేము ఈ రాత్రి కథ చదువుతాము
+🪁|Yesterday we flew a big kite|कल हमने बड़ी पतंग उड़ाई|నిన్న మేము పెద్ద గాలిపటం ఎగరేశాము
+🌧️|It may rain in the evening|शाम को बारिश हो सकती है|సాయంత్రం వర్షం రావచ్చు`) },
+{ id: 's4', title: ['Sentences with a reason','कारण वाले वाक्य','కారణంతో వాక్యాలు'], rows: rows(`
+☂️|Take an umbrella because it is raining|छाता लो क्योंकि बारिश हो रही है|వర్షం పడుతోంది కాబట్టి గొడుగు తీసుకో
+💧|Drink water when you are thirsty|प्यास लगे तो पानी पियो|దాహం వేస్తే నీళ్ళు తాగు
+🌳|Trees give us shade and fruit|पेड़ हमें छाया और फल देते हैं|చెట్లు మనకు నీడను పండ్లను ఇస్తాయి
+🤝|Good friends always help each other|अच्छे दोस्त हमेशा मदद करते हैं|మంచి స్నేహితులు ఎప్పుడూ సహాయం చేసుకుంటారు
+📖|If you read daily you will learn fast|रोज़ पढ़ोगे तो जल्दी सीखोगे|రోజూ చదివితే త్వరగా నేర్చుకుంటావు`) },
 ];

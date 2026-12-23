@@ -10,11 +10,12 @@ import { Pip, type PipMood } from './ui/pip';
 import { FRIENDS, friendCount } from './ui/friends';
 import { Player, Star } from './ui/player';
 import { Grown } from './ui/grown';
+import { About, CreatorCard } from './ui/about';
 
-type Route = { v: 'home' | 'land' | 'play' | 'shelf' | 'grown'; land?: LandId; id?: string; review?: boolean; from?: number };
+type Route = { v: 'home' | 'land' | 'play' | 'shelf' | 'grown' | 'about'; land?: LandId; id?: string; review?: boolean; from?: number };
 const read = (): Route => {
   const [v, l, i, r] = location.hash.replace(/^#\/?/, '').split('/');
-  return (v === 'land' || v === 'play') && LAND_ORDER.includes(l as LandId) ? { v, land: l as LandId, id: i, review: r === 'review', from: +r || 0 } : v === 'shelf' || v === 'grown' ? { v } : { v: 'home' };
+  return (v === 'land' || v === 'play') && LAND_ORDER.includes(l as LandId) ? { v, land: l as LandId, id: i, review: r === 'review', from: +r || 0 } : v === 'shelf' || v === 'grown' || v === 'about' ? { v } : { v: 'home' };
 };
 const nav = (h: string) => { location.hash = h; };
 
@@ -28,7 +29,7 @@ const mine = (l: LandId, m: Lang) => { const all = land(l, m).lessons, f = all.f
 
 export const coverOf = (l: LandId, x: Lesson) => {
   if (x.story) return `/s/${x.id}-1.webp`;
-  if (l === 'te' || l === 'hi' || l === 'en') { if (/^[a-z]+[01]$/.test(x.id) && !/^([vcag]|snd)\d$/.test(x.id)) return `/c/w-${x.id}.webp`; if (/^(t-|s\d$)/.test(x.id)) return `/c/w-${x.id}.webp`; if (/^n\d$/.test(x.id)) return `/c/w-${x.id}.webp`; }
+  if (l === 'te' || l === 'hi' || l === 'en') { if (/^[a-z]+[01]$/.test(x.id) && !/^([vcag]|snd)\d$/.test(x.id)) return `/c/w-${x.id}.webp`; if (/^(t-|s\d$)/.test(x.id)) return `/c/w-${x.id}.webp`; if (/^[ndm]\d$/.test(x.id)) return `/c/w-${x.id}.webp`; }
   return `/c/c-${l}-${x.id}.webp`;
 };
 const nextIn = (l: LandId, m: Lang) => { const ls = mine(l, m); return ls.find(x => !isDone(l, x.id)) || ls[0]; };
@@ -87,11 +88,13 @@ export function App() {
       <Row title={tx('nextup')}>{order.filter(l => l !== 'stories' && l !== 'heart').map(l => <Card l={l} x={nextIn(l, m)} m={m} tag />)}</Row>
       <Row title={at(LAND.stories.name, m)} more={() => nav('/land/stories')}>{land('stories', m).lessons.map(x => <Card l="stories" x={x} m={m} />)}</Row>
       <Row title={at(LAND.heart.name, m)} more={() => nav('/land/heart')}>{land('heart', m).lessons.map(x => <Card l="heart" x={x} m={m} />)}</Row>
+      <CreatorCard open={() => { sfx.tap(); nav('/about'); }} />
     </main>}
     {r.v === 'land' && <Course key={r.land! + m} l={r.land!} m={m} />}
     {r.v === 'play' && <Player key={r.land! + r.id + m} landId={r.land!} id={r.id!} review={r.review} from={r.from} leave={x => leave(r.land!, x)} next={() => nav(`/play/${r.land}/${after(r.land!, r.id!, m).id}`)} />}
     {r.v === 'shelf' && <Friends />}
     {r.v === 'grown' && <Grown />}
+    {r.v === 'about' && <About />}
     <div class="resting" onClick={() => { document.body.classList.remove('rest'); hush(); }}><Pip mood="wave" /><p>{at(SAY.rest, m)}</p></div>
   </>;
 }
@@ -99,7 +102,7 @@ export function App() {
 function Top({ m, v, lang }: { m: Lang; v: string; lang: () => void }) {
   const go = (h: string) => () => { sfx.tap(); nav(h); }, n = friendCount();
   return <header class="top"><button class="logobtn" onClick={go('/')} aria-label={tx('home')}><Logo /></button>
-    <nav><button class={v === 'home' || v === 'land' ? 'on' : ''} onClick={go('/')}><Icon n="home" /><span>{tx('home')}</span></button><button class={v === 'shelf' ? 'on' : ''} onClick={go('/shelf')}><Icon n="paw" /><span>{tx('friends')}</span>{n > 0 && <b>{n}</b>}</button><button class={v === 'grown' ? 'on' : ''} onClick={go('/grown')}><Icon n="cog" /><span>{tx('grown')}</span></button></nav>
+    <nav><button class={v === 'home' || v === 'land' ? 'on' : ''} onClick={go('/')}><Icon n="home" /><span>{tx('home')}</span></button><button class={v === 'shelf' ? 'on' : ''} onClick={go('/shelf')}><Icon n="paw" /><span>{tx('friends')}</span>{n > 0 && <b>{n}</b>}</button><button class={v === 'grown' ? 'on' : ''} onClick={go('/grown')}><Icon n="cog" /><span>{tx('grown')}</span></button><button class={v === 'about' ? 'on' : ''} onClick={go('/about')}><Icon n="info" /><span>{tx('about')}</span></button></nav>
     <button class="langbtn" onClick={() => { sfx.tap(); lang(); }}><Icon n="globe" /><span>{{ en: 'English', hi: 'हिन्दी', te: 'తెలుగు' }[m]}</span></button></header>;
 }
 

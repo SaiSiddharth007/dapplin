@@ -4,6 +4,8 @@ A free learning world for Kindergarten to Class 7, taught and spoken in English,
 
 **Live:** https://dapplin.vercel.app
 
+Created by [Meesala Prasada Rao](https://meesala-prasadarao.vercel.app) ([LinkedIn](https://www.linkedin.com/in/prasada-rao-meesala-46678b67/)), SGT Teacher and State Resource Person, ZPHS, Patharega, Andhra Pradesh.
+
 *Dapple* is an old English word for patches of colour; *-lin* echoes *-ling*, "little one", as in duckling. Pip is an Indian pitta: "Navrang" (nine colours) in Hindi, and *pitta* itself is a Telugu word.
 
 ## What is inside
@@ -12,13 +14,14 @@ The child picks a learning language every time the site opens, and a class once.
 
 | Subject | Lessons |
 | --- | --- |
-| Telugu, Hindi, English | Letters to trace, vowel signs or sound families, 120 picture words, numbers, everyday talk, sentence trains, grammar up to Class 7 |
+| Telugu, Hindi, English | Letters to trace, vowel signs or sound families, 168 picture words, numbers, days and months, everyday talk, sentence trains, reading, letter writing, poems and grammar up to Class 7 |
 | Telugu Grammar | 22 lessons, from varnamala to sandhi, samasa, alankara and chandas |
-| Maths | 33 lessons, from counting to algebra, integers, percent and powers |
-| Science, Living World | 27 lessons, with touchable experiments, several in 3D |
-| Stories, Good Heart | 16 stories, true and traditional, with a choice to make in each |
+| Maths | 51 lessons, from counting to algebra, percent, interest and probability |
+| Science, Living World | 49 lessons, with touchable experiments, several in 3D |
+| Our World | 16 lessons: helpers, maps, India, Andhra Pradesh and Telangana, freedom, the Constitution, safety and money |
+| Stories, Good Heart | 22 stories, true and traditional, with a choice to make in each |
 
-More than 4,300 recorded voice lines light up word by word as they are read. No accounts, adverts, tracking or server.
+More than 6,600 recorded voice lines light up word by word as they are read. No accounts, adverts, tracking or server.
 
 ## Run it
 
@@ -34,7 +37,7 @@ node scripts/e2e.mjs http://localhost:4180 /tmp/shots              # first visit
 
 ## Change the lessons
 
-Lessons are plain data in `src/content`; every text is `[English, Hindi, Telugu]`. Class 3 to 7 lessons are in `upper.ts`. After editing:
+Lessons are plain data in `src/content`; every text is `[English, Hindi, Telugu]`. Class 3 to 7 lessons and Our World are in `upper.ts` and `upper2.ts`. After editing:
 
 ```
 python3 -m venv .venv && .venv/bin/pip install edge-tts miniaudio numpy lameenc

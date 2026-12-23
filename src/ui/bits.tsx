@@ -13,11 +13,11 @@ export const Obj = ({ e, c = '' }: { e: string; c?: string }) => <img class={'pi
 export const tx = (k: keyof typeof TXT) => at(TXT[k], save.medium);
 const I: Record<string, string> = {
   back: 'M15 5l-8 7 8 7', next: 'M9 5l8 7-8 7', home: 'M4 11.5L12 5l8 6.5M6.5 10v9h11v-9', cog: 'M5 7h14M5 12h14M5 17h14M9 5v4M15 10v4M8 15v4',
-  ear: 'M5 9.5v5h3.2l4.3 3.8V5.700L8.2 9.500zM16 9a4.5 4.5 0 010 6M18.5 6.500a8 8 0 010 11', shelf: 'M4 9h16M4 18h16M7 9V5h3v4M14 9a2 2 0 110-4 2 2 0 010 4M8 18v-4.500h4V18M17 18l-2-4h4z', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12.500l4.5 4.500L19 7', again: 'M5 12a7 7 0 112.3 5.200M5 19v-4.500h4.5', paw: 'M12 12c-3 0-5.5 2.5-5.5 5 0 1.7 1.3 2.5 2.8 2.5 1.2 0 1.7-.5 2.7-.5s1.5.5 2.7.5c1.5 0 2.8-.8 2.8-2.5 0-2.5-2.5-5-5.5-5M5.5 9.200v1.600M9.3 5v1.800M14.7 5v1.800M18.5 9.200v1.6', globe: 'M12 4a8 8 0 100 16 8 8 0 000-16M4.5 12h15M12 4c-5 5-5 11 0 16M12 4c5 5 5 11 0 16',
+  ear: 'M5 9.5v5h3.2l4.3 3.8V5.700L8.2 9.500zM16 9a4.5 4.5 0 010 6M18.5 6.500a8 8 0 010 11', shelf: 'M4 9h16M4 18h16M7 9V5h3v4M14 9a2 2 0 110-4 2 2 0 010 4M8 18v-4.500h4V18M17 18l-2-4h4z', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12.500l4.5 4.500L19 7', again: 'M5 12a7 7 0 112.3 5.200M5 19v-4.500h4.5', paw: 'M12 12c-3 0-5.5 2.5-5.5 5 0 1.7 1.3 2.5 2.8 2.5 1.2 0 1.7-.5 2.7-.5s1.5.5 2.7.5c1.5 0 2.8-.8 2.8-2.5 0-2.5-2.5-5-5.5-5M5.5 9.200v1.600M9.3 5v1.800M14.7 5v1.800M18.5 9.200v1.6', info: 'M12 8.5a3 3 0 100-6 3 3 0 000 6M5 20.5c.5-5 3-7.5 7-7.5s6.5 2.5 7 7.5', link: 'M14 5h5v5M19 5l-8 8M10 6H6.5A1.5 1.5 0 005 7.5v10A1.5 1.5 0 006.5 19h10a1.5 1.5 0 001.5-1.5V14', globe: 'M12 4a8 8 0 100 16 8 8 0 000-16M4.5 12h15M12 4c-5 5-5 11 0 16M12 4c5 5 5 11 0 16',
 };
 export const Icon = ({ n }: { n: string }) => <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d={I[n]} fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" /></svg>;
 const EDGE: Record<string, string> = Object.fromEntries((Object.keys(DYE) as LandId[]).map(k => [DYE[k], DEEP[k]]));
-const LIGHT = [DYE.te, DYE.hi];
+const LIGHT = [DYE.te, DYE.hi, DYE.world];
 /** Every pressable thing: one flat colour, one edge that goes flat under the finger. */
 export const skin = (c: string) => ({ '--c': c, '--d': EDGE[c], '--on': LIGHT.includes(c) ? 'var(--ink)' : '#fff' });
 export const Knob = ({ c, on, cls = '', label, children, off }: { c?: string; on: () => void; cls?: string; label?: string; children: ComponentChildren; off?: boolean }) =>

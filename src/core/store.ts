@@ -34,5 +34,5 @@ export const finish = (land: LandId, id: string, stars: number) => {
 };
 export const isDone = (land: LandId, id: string) => save.done[land + '/' + id];
 export const countDone = (land?: LandId) => Object.keys(save.done).filter(k => !land || k.startsWith(land + '/')).length;
-export const LAND_ORDER: LandId[] = ['te', 'grammar', 'hi', 'en', 'maths', 'science', 'life', 'stories', 'heart'];
+export const LAND_ORDER: LandId[] = ['te', 'grammar', 'hi', 'en', 'maths', 'science', 'life', 'stories', 'heart', 'world'];
 export const colours = () => LAND_ORDER.map(l => countDone(l) > 0);

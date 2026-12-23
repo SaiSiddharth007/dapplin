@@ -46,7 +46,7 @@ def polish(mp3):
     rms = np.sqrt(np.mean(a[np.abs(a) > .01] ** 2))
     a = np.tanh(a * min(4, .13 / rms) * 1.05) * .95
     f = int(.02 * RATE); a[-f:] *= np.linspace(1, 0, f)
-    enc = lameenc.Encoder(); enc.set_bit_rate(40); enc.set_in_sample_rate(RATE); enc.set_channels(1); enc.set_quality(2)
+    enc = lameenc.Encoder(); enc.set_bit_rate(32); enc.set_in_sample_rate(RATE); enc.set_channels(1); enc.set_quality(2)
     return bytes(enc.encode((a * 32767).astype(np.int16).tobytes()) + enc.flush()), s / RATE, len(a) / RATE
 
 async def main():

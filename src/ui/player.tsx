@@ -3,7 +3,7 @@ import { at, shuffle, type LandId, type Lesson, type Line, type Step } from '../
 import { land } from '../content/course';
 import { linesOf } from '../content/lines';
 import { PRAISE, RETRY, SAY } from '../content/ui';
-import { hush, music, preload, sfx, speak } from '../core/audio';
+import { hush, lineOver, music, preload, sfx, speak, speaking } from '../core/audio';
 import { finish, save } from '../core/store';
 import { FRIENDS, friendCount } from './friends';
 import { Caption, Icon, Knob, burst, colour, skin, tx } from './bits';
@@ -43,11 +43,18 @@ export function Player({ landId, id, review, from = 0, leave, next }: { landId: 
     ok: why => {
       if (busy.current) return; busy.current = true; clearTimeout(idle.current); streak.current++;
       sfx.good(streak.current); burst(streak.current % 3 === 0 ? 34 : 16); setMood('happy'); setReady(true);
-      const p = PRAISE[Math.floor(Math.random() * PRAISE.length)]; setCheer(at(p, m)); const stay = n, move = () => { if (stay === cur.current && busy.current) go(); };
-      // Next works at once. If the child waits, the lesson moves on by itself.
-      if (why) speak([why]).then(done => { if (done) setTimeout(move, 250); }); else { speak([[m, at(p, m)]]); setTimeout(move, 1350); }
+      const p = PRAISE[Math.floor(Math.random() * PRAISE.length)]; setCheer(at(p, m)); const stay = n, here = () => stay === cur.current && busy.current;
+      // Pip always finishes what she is saying. Only then, after a breath, does the lesson move on. The child can press Next sooner.
+      (async () => {
+        const now = speaking(); if (now && !s.ask.some(a => a[1] === now.line[1])) await lineOver();
+        if (!here()) return;
+        await speak(why ? [[m, at(p, m)], why] : [[m, at(p, m)]]);
+        // If the child asked to hear something again, wait for that too.
+        for (let calm = 0; calm < 2;) { await new Promise(r => setTimeout(r, 450)); if (!here()) return; calm = speaking() ? 0 : calm + 1; }
+        go();
+      })();
     },
-    no: () => { miss.current++; streak.current = 0; sfx.oops(); setMood('oops'); wakeIdle(); const r = RETRY[Math.floor(Math.random() * RETRY.length)]; speak([[m, at(r, m)], ...s.ask]).then(() => setMood('idle')); },
+    no: () => { miss.current++; streak.current = 0; sfx.oops(); setMood('oops'); wakeIdle(); const r = RETRY[Math.floor(Math.random() * RETRY.length)]; speak([[m, at(r, m)], ...s.ask]).then(() => { if (!busy.current) setMood('idle'); }); },
   };
   if (over) return <Finish landId={landId} lesson={lesson} stars={over % 10} first={over > 10} leave={leave} next={next} again={() => { miss.current = 0; streak.current = 0; setN(0); setOver(0); }} />;
   return <main class={'play k-' + s.k + (lesson.story ? ' story' : '')} style={skin(colour(landId))} onPointerDown={wakeIdle}>

@@ -78,6 +78,14 @@ const robot = (l: Line, ok: () => boolean) => new Promise<void>(res => {
   speechSynthesis.speak(u);
 });
 
+let last = -1;
+/** Lets the line being spoken right now finish, starts nothing after it, and then resolves. */
+export const lineOver = () => new Promise<void>(res => {
+  if (!now) return res();
+  last = run;
+  const line = now.line, off = onSpeak(s => { if (!s || s.line !== line) { off(); clearTimeout(t); res(); } }), t = setTimeout(() => { off(); res(); }, 25000);
+});
+export const speaking = () => now;
 export function hush() { run++; try { src?.stop(); } catch { /* not started */ } src = null; duck(false); if (now) shout(null); }
 
 /** Speaks lines one after another. Resolves true when it reached the end, false when interrupted. */
@@ -100,8 +108,10 @@ export async function speak(lines: Line[], gap = 0.12): Promise<boolean> {
       await robot(lines[i], ok);
     }
     if (!ok()) return false;
+    if (last === me) { shout(null); duck(false); return false; }
     if (i < lines.length - 1) await new Promise(r => setTimeout(r, gap * 1000));
     if (!ok()) return false;
+    if (last === me) { shout(null); duck(false); return false; }
   }
   shout(null); duck(false);
   return true;

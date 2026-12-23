@@ -35,8 +35,8 @@ export type MathKind =
 /** picture, x% , size (1 = normal), motion */
 export type Cast = readonly [string, number, number?, string?];
 
-export type Lesson = { id: string; title: string; pic: string; L?: Lang; steps: Step[]; story?: boolean; part?: string; /** first and last class it suits; 0 is Kindergarten */ c?: [number, number] };
-export type LandId = 'en' | 'hi' | 'te' | 'grammar' | 'maths' | 'science' | 'life' | 'stories' | 'heart';
+export type Lesson = { id: string; title: string; pic: string; L?: Lang; steps: Step[]; story?: boolean; part?: string; /** first and last class it suits; 0 is Kindergarten */ c?: [number, number]; /** what the picture studio puts on the cover */ art?: string };
+export type LandId = 'en' | 'hi' | 'te' | 'grammar' | 'maths' | 'science' | 'life' | 'stories' | 'heart' | 'world';
 export type Land = { id: LandId; name: string; hello: string; lessons: Lesson[] };
 
 export const cyr = (s: string) => {

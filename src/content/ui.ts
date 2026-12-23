@@ -7,6 +7,7 @@ export const LAND: Record<LandId, { name: T3; hello: T3; pic: string }> = {
   maths: { pic: '🧮', name: ['Maths','गणित','గణితం'], hello: ['Maths land! Numbers are toys here.','गणित नगरी! यहाँ संख्याएँ खिलौने हैं।','గణిత లోకం! ఇక్కడ సంఖ్యలే బొమ్మలు.'] },
   science: { pic: '🚀', name: ['Science','विज्ञान','సైన్స్'], hello: ['Science land! Three, two, one, blast off!','विज्ञान नगरी! तीन, दो, एक, उड़ान भरो!','సైన్స్ లోకం! మూడు, రెండు, ఒకటి, ఎగురు!'] },
   life: { pic: '🦋', name: ['Living World','जीव जगत','జీవ ప్రపంచం'], hello: ['The living world! Shh, can you hear the butterflies?','जीव जगत! श्श, क्या तितलियाँ सुनाई दीं?','జీవ ప్రపంచం! ష్, సీతాకోకచిలుకలు వినిపిస్తున్నాయా?'] },
+  world: { pic: '🌍', name: ['Our World','हमारी दुनिया','మన ప్రపంచం'], hello: ['Our world! Let us meet people, places and brave heroes.','हमारी दुनिया! चलो लोगों, जगहों और वीरों से मिलें।','మన ప్రపంచం! మనుషులను, ప్రదేశాలను, వీరులను కలుద్దాం.'] },
   stories: { pic: '📖', name: ['Stories','कहानियाँ','కథలు'], hello: ['Story land! Come close. The curtain is opening.','कहानी नगरी! पास आओ। परदा खुल रहा है।','కథల లోకం! దగ్గరికి రా. తెర తెరుచుకుంటోంది.'] },
   heart: { pic: '💗', name: ['Good Heart','अच्छा दिल','మంచి మనసు'], hello: ['Good heart land! This is where real heroes are made.','अच्छे दिल की नगरी! असली हीरो यहीं बनते हैं।','మంచి మనసు లోకం! నిజమైన హీరోలు ఇక్కడే తయారవుతారు.'] },
 };
@@ -36,7 +37,7 @@ export const RETRY: T3[] = [
   ['Almost! Try once more.','बस थोड़ा सा! फिर कोशिश करो।','దాదాపు వచ్చేసింది! మళ్ళీ ప్రయత్నించు.'],['Good try! Look again.','अच्छी कोशिश! फिर से देखो।','మంచి ప్రయత్నం! మళ్ళీ చూడు.'],['Hmm, not that one. You can do it!','हम्म, यह नहीं। तुम कर सकते हो!','ఊహూ, అది కాదు. నువ్వు చేయగలవు!']];
 /** Written-only interface words (also spoken when a child presses and holds). */
 export const TXT = {
-  play: ['Play','खेलो','ఆడు'], klass: ['Class','कक्षा','తరగతి'], all: ['See all','सब देखो','అన్నీ చూడు'], subjects: ['Subjects','विषय','విషయాలు'], nextup: ['Next for you','आगे तुम्हारे लिए','తర్వాత నీ కోసం'], friends: ['My friends','मेरे दोस्त','నా నేస్తాలు'], every: ['Show every class','सारी कक्षाएँ दिखाओ','అన్ని తరగతులు చూపించు'], higher: ['Class 3 to 7','कक्षा 3 से 7','3 నుండి 7 తరగతులు'], newfriend: ['New friend!','नया दोस्त!','కొత్త నేస్తం!'],
+  play: ['Play','खेलो','ఆడు'], about: ['About us','हमारे बारे में','మా గురించి'], klass: ['Class','कक्षा','తరగతి'], all: ['See all','सब देखो','అన్నీ చూడు'], subjects: ['Subjects','विषय','విషయాలు'], nextup: ['Next for you','आगे तुम्हारे लिए','తర్వాత నీ కోసం'], friends: ['My friends','मेरे दोस्त','నా నేస్తాలు'], every: ['Show every class','सारी कक्षाएँ दिखाओ','అన్ని తరగతులు చూపించు'], higher: ['Class 3 to 7','कक्षा 3 से 7','3 నుండి 7 తరగతులు'], newfriend: ['New friend!','नया दोस्त!','కొత్త నేస్తం!'],
   fly: ['Fly!','उड़ो!','ఎగురు!'], go: ['Let’s go','चलो','పద'], next: ['Next','आगे','తర్వాత'], again: ['Again','फिर से','మళ్ళీ'], done: ['Done','हो गया','అయిపోయింది'],
   home: ['Home','घर','ఇల్లు'], shelf: ['My toys','मेरे खिलौने','నా బొమ్మలు'], grown: ['Grown-ups','बड़ों के लिए','పెద్దల కోసం'], colours: ['colours home','रंग लौटे','రంగులు వచ్చాయి'],
   skip: ['Skip','छोड़ो','దాటవేయి'], mission: ['Today’s mission','आज का मिशन','ఈ రోజు పని'], hold: ['Hold for 2 seconds','2 सेकंड दबाए रखो','2 సెకన్లు నొక్కి ఉంచండి'],
@@ -44,5 +45,5 @@ export const TXT = {
   offline: ['No internet, but you can keep playing','इंटरनेट नहीं है, पर खेलते रहो','ఇంటర్నెట్ లేదు, అయినా ఆడుకోవచ్చు'],
 } satisfies Record<string, T3>;
 export const PARTS = {
-  letters: ['Letters','अक्षर','అక్షరాలు'], signs: ['Signs and sounds','मात्राएँ और ध्वनियाँ','గుర్తులు, శబ్దాలు'], words: ['Words','शब्द','పదాలు'], numbers: ['Numbers','संख्याएँ','సంఖ్యలు'], talk: ['Let’s talk','चलो बोलें','మాట్లాడుకుందాం'], sentences: ['Sentence trains','वाक्य-रेल','వాక్యాల రైళ్ళు'], grammar: ['Grammar','व्याकरण','వ్యాకరణం'],
+  letters: ['Letters','अक्षर','అక్షరాలు'], signs: ['Signs and sounds','मात्राएँ और ध्वनियाँ','గుర్తులు, శబ్దాలు'], words: ['Words','शब्द','పదాలు'], numbers: ['Numbers','संख्याएँ','సంఖ్యలు'], time: ['Days and months','दिन और महीने','రోజులు, నెలలు'], talk: ['Let’s talk','चलो बोलें','మాట్లాడుకుందాం'], sentences: ['Sentence trains','वाक्य-रेल','వాక్యాల రైళ్ళు'], grammar: ['Grammar','व्याकरण','వ్యాకరణం'],
 } satisfies Record<string, T3>;

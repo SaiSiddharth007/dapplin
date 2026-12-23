@@ -1,5 +1,5 @@
 import { LANGS, at, type Eg, type Land, type LandId, type Lang, type Lesson, type Line, type Opt, type Step, type T3 } from '../core/types';
-import { THEMES, NUMS, TENS, TALK, SENT, type W } from './words';
+import { DAYS, MONTHS, THEMES, NUMS, TENS, TALK, SENT, type W } from './words';
 import * as LT from './letters';
 import type { Lt } from './letters';
 import type { Gram, GramSet } from './gram';
@@ -11,6 +11,7 @@ import { science, life } from './science';
 import { stories, heart } from './stories';
 import { LAND, PARTS, SAY } from './ui';
 import { MATHS_UP, SCIENCE_UP, ENGLISH_UP, HINDI_UP, type Up } from './upper';
+import { ENGLISH_MORE, HINDI_MORE, LIFE_MORE, MATHS_MORE, SCIENCE_MORE, TELUGU_UP, WORLD } from './upper2';
 
 const ix = (l: Lang) => LANGS.indexOf(l);
 const chunk = <T,>(a: T[], n: number): T[][] => { const r: T[][] = []; for (let i = 0; i < a.length; i += n) r.push(a.slice(i, i + n)); if (r.length > 1 && r[r.length - 1].length < Math.min(3, n)) { const l = r.pop()!; r[r.length - 1].push(...l); } return r; };
@@ -71,6 +72,14 @@ function language(L: Lang, m: Lang): Lesson[] {
     ...[1, g.length - 1].map((k): Step => ({ k: 'pick', ask: [s('which'), [L, g[k].t[i]]], show: g[k].t[i], showL: L, opts: [g[k], ...other(g, k, 2)].map(x => ({ t: String(x.n) })), a: 0 })),
     { k: 'match', ask: [s('match')], pairs: g.slice(0, 4).map(x => ({ a: { t: x.t[i], L, say: [L, x.t[i]] as Line }, b: { t: String(x.n), say: [L, x.t[i]] as Line } })) }] }));
 
+  /* days and months */
+  ([[DAYS, 'd', ['Days of the week', 'सप्ताह के दिन', 'వారంలో రోజులు']], [MONTHS, 'm', ['Months of the year', 'साल के महीने', 'సంవత్సరంలో నెలలు']]] as [T3[], string, T3][]).forEach(([list, id, title]) => chunk(list.map((t, k) => ({ n: k + 1, t })), id === 'd' ? 7 : 6).forEach((g, n) => out.push({ id: id + n, L, pic: '', title: T(title) + (n ? ' ✦' : ''), part: id === 'd' ? T(PARTS.time) : undefined, steps: [
+    ...g.slice(0, 4).map((x): Step => ({ k: 'card', L, word: x.t[i], mean: own ? String(x.n) : `${x.n}. ${T(x.t)}`, ask: [[L, x.t[i]], ...(own ? [] : [[m, T(x.t)] as Line, [L, x.t[i]] as Line])] })),
+    { k: 'pick', ask: [s('which'), [L, g[2].t[i]]], opts: [g[2], g[0], g[1]].map(x => ({ t: x.t[i], L, say: [L, x.t[i]] as Line })), a: 0 },
+    ...g.slice(4).map((x): Step => ({ k: 'card', L, word: x.t[i], mean: own ? String(x.n) : `${x.n}. ${T(x.t)}`, ask: [[L, x.t[i]], ...(own ? [] : [[m, T(x.t)] as Line])] })),
+    { k: 'pick', ask: [[m, T(['What comes next?', 'इसके बाद क्या आएगा?', 'దీని తర్వాత ఏమి వస్తుంది?'])], [L, g[4].t[i]]], show: g[4].t[i], showL: L, opts: [g[5], g[1], g[3]].map(x => ({ t: x.t[i], L, say: [L, x.t[i]] as Line })), a: 0 },
+    { k: 'match', ask: [s('match')], pairs: g.slice(0, 4).map(x => ({ a: { t: x.t[i], L, say: [L, x.t[i]] as Line }, b: { t: String(x.n), say: [L, x.t[i]] as Line } })) }] })));
+
   /* talk */
   TALK.forEach((t, n) => out.push({ id: 't-' + t.id, L, pic: t.pic, title: T(t.title), part: n ? undefined : T(PARTS.talk), steps: [
     card(t.rows[0]), card(t.rows[1]), hear(t.rows, 1), card(t.rows[2]), card(t.rows[3]), hear(t.rows, 3), card(t.rows[4]), card(t.rows[5]), hear(t.rows, 5), read(t.rows, 0)] }));
@@ -80,7 +89,8 @@ function language(L: Lang, m: Lang): Lesson[] {
     ...(k < 2 ? [card(r)] : []),
     { k: 'build', L, pic: r.pic, words: r.t[i].split(' '), mean: own ? undefined : T(r.t), ask: [s('build'), [L, r.t[i]]] }]) }));
 
-  if (L !== 'te') out.push(...grammar(L === 'en' ? GRAMMAR_EN : GRAMMAR_HI, m, true), ...upper(L === 'en' ? ENGLISH_UP : HINDI_UP, m, L));
+  if (L === 'te') out.push(...upper(TELUGU_UP, m, 'te'));
+  if (L !== 'te') out.push(...grammar(L === 'en' ? GRAMMAR_EN : GRAMMAR_HI, m, true), ...upper(L === 'en' ? [...ENGLISH_UP, ...ENGLISH_MORE] : [...HINDI_UP, ...HINDI_MORE], m, L));
   return out;
 }
 
@@ -124,7 +134,7 @@ function upper(list: Up[], m: Lang, L: Lang | null): Lesson[] {
   const T = (t: T3) => at(t, m), own = L || m;
   // Sums are shown, not read out; words in the language being learned are spoken.
   const say = (s: string): Line | null => (L && s && !/[=+×÷]|\?/.test(s) ? [L, s.replace(/_+/g, ' ').replace(/[“”]/g, '').trim()] : null);
-  return list.map((u): Lesson => ({ id: 'u-' + u.id, L: L || undefined, pic: '', title: T(u.title), c: u.c, steps: [
+  return list.map((u): Lesson => ({ id: 'u-' + u.id, L: L || undefined, pic: '', title: T(u.title), c: u.c, art: (u as { art?: string }).art, steps: [
     ...u.teach.map((x): Step => { const eg = (x.eg || '').split('\n').filter(Boolean).map((r): Eg => { const c = r.split('|'); return { t: c[0], L: own, mean: c[m === 'en' ? 1 : m === 'hi' ? 2 : 3] }; }); return { k: 'tell', title: T(x.t), pic: '', ask: [[m, T(x.b)], ...eg.map(e => say(e.t)).filter(Boolean) as Line[]], eg }; }),
     ...(u.sort ? [{ k: 'sort', ask: [[m, T(u.sort.q)]], bins: u.sort.bins.map(b => ({ t: T(b), L: m })), items: [u.sort.a, u.sort.b].flatMap((g, bin) => g.split(' ').map(pic => ({ pic, bin }))) } as Step] : []),
     ...(u.ask || []).map(([q, ...o]): Step => ({ k: 'pick', ask: [[m, T(q)]], opts: o.map(t => ({ t: T(t), L: m, say: [m, T(t)] as Line })), a: 0 })),
@@ -136,10 +146,10 @@ export function classOf(land: LandId, id: string): [number, number] {
   if (land === 'maths') { const M: Record<string, [number, number]> = { c5: [0, 1], c10: [0, 1], c20: [0, 2], cmp: [0, 2], add1: [0, 2], add2: [1, 3], sub1: [1, 3], pv: [1, 3], skip: [1, 3], mul1: [2, 4], mul2: [2, 5], div: [2, 5], frac: [2, 5], solid: [1, 5], patt: [0, 2], rang: [0, 7], clock: [1, 4], money: [1, 5], meas: [1, 3], graph: [2, 6] }; return M[id] || [0, 7]; }
   if (land === 'science') return ({ solar: [2, 7], day: [1, 4], states: [2, 6], cycle: [2, 6], float: [0, 4], magnet: [2, 6], circuit: [3, 7], mix: [0, 3], sound: [2, 6], gravity: [3, 7] } as Record<string, [number, number]>)[id] || [0, 7];
   if (land === 'life') return ({ alive: [0, 3], plant: [1, 5], fly: [0, 4], organs: [2, 7], senses: [0, 3], homes: [0, 4], chain: [3, 7], health: [0, 4] } as Record<string, [number, number]>)[id] || [0, 7];
-  if (land === 'stories') return ({ kalam: [2, 7], gaura: [3, 7], savitri: [3, 7], tenali: [2, 6] } as Record<string, [number, number]>)[id] || [0, 5];
+  if (land === 'stories') return ({ kalam: [2, 7], raman: [3, 7], gaura: [3, 7], savitri: [3, 7], well: [1, 7], jackal: [1, 7], cats: [0, 7], mice: [1, 7], hare: [0, 7], croc: [1, 7], doves: [0, 7], moon: [0, 6], tortoise: [1, 7], tenali: [2, 6] } as Record<string, [number, number]>)[id] || [0, 5];
   if (land === 'heart') return [0, 7];
   if (land === 'grammar') { const i = GRAMMAR_TE.list.findIndex(g => 'g-' + g.id === id); return i < 5 ? [1, 5] : i < 13 ? [2, 7] : [5, 7]; }
-  if (/^[vca]\d/.test(id)) return [0, 2]; if (/^(g\d|snd)/.test(id)) return [1, 3]; if (/^n\d/.test(id)) return [0, 3]; if (/^t-/.test(id)) return [1, 5]; if (/^s\d/.test(id)) return [2, 5]; if (/^g-/.test(id)) return [2, 6];
+  if (/^[vca]\d/.test(id)) return [0, 2]; if (/^(g\d|snd)/.test(id)) return [1, 3]; if (/^n\d/.test(id)) return [0, 3]; if (/^[dm]\d$/.test(id)) return [1, 4]; if (/^t-/.test(id)) return [1, 5]; if (/^s\d/.test(id)) return [2, 5]; if (/^g-/.test(id)) return [2, 6];
   return [0, 4];
 }
 
@@ -147,7 +157,7 @@ const memo = new Map<string, Land>();
 export function land(id: LandId, m: Lang): Land {
   const key = id + m;
   if (!memo.has(key)) {
-    const lessons = id === 'grammar' ? grammar(GRAMMAR_TE, m) : id === 'maths' ? [...maths(m), ...upper(MATHS_UP, m, null)] : id === 'science' ? [...science(m), ...upper(SCIENCE_UP, m, null)] : id === 'life' ? life(m) : id === 'stories' ? stories(m) : id === 'heart' ? heart(m) : language(id, m);
+    const lessons = id === 'grammar' ? grammar(GRAMMAR_TE, m) : id === 'maths' ? [...maths(m), ...upper([...MATHS_UP, ...MATHS_MORE], m, null)] : id === 'science' ? [...science(m), ...upper([...SCIENCE_UP, ...SCIENCE_MORE], m, null)] : id === 'life' ? [...life(m), ...upper(LIFE_MORE, m, null)] : id === 'world' ? upper(WORLD, m, null) : id === 'stories' ? stories(m) : id === 'heart' ? heart(m) : language(id, m);
     lessons.forEach(l => { l.c ||= classOf(id, l.id); });
     memo.set(key, { id, name: at(LAND[id].name, m), hello: at(LAND[id].hello, m), lessons });
   }
@@ -156,5 +166,5 @@ export function land(id: LandId, m: Lang): Land {
 /** The two languages a child is here to learn come first, then their own. */
 export const landOrder = (m: Lang): LandId[] => {
   const langs: LandId[] = m === 'te' ? ['en', 'hi', 'te', 'grammar'] : m === 'hi' ? ['te', 'grammar', 'en', 'hi'] : ['te', 'grammar', 'hi', 'en'];
-  return [langs[0], 'maths', 'stories', ...langs.slice(1, 2), 'science', ...langs.slice(2, 3), 'life', 'heart', langs[3]];
+  return [langs[0], 'maths', 'stories', ...langs.slice(1, 2), 'science', 'world', ...langs.slice(2, 3), 'life', 'heart', langs[3]];
 };
