@@ -4,7 +4,7 @@ A free learning world for Kindergarten to Class 7, taught and spoken in English,
 
 **Live:** https://dapplin.vercel.app
 
-Created by [Meesala Prasada Rao](https://meesala-prasadarao.vercel.app) ([LinkedIn](https://www.linkedin.com/in/prasada-rao-meesala-46678b67/)), SGT Teacher and State Resource Person, MPPS, Patharega, RB Puram, Vizianagaram.
+Created by [Meesala Prasada Rao](https://meesala-prasadarao.vercel.app) ([LinkedIn](https://www.linkedin.com/in/prasada-rao-meesala-46678b67/)), 
 
 *Dapple* is an old English word for patches of colour; *-lin* echoes *-ling*, "little one", as in duckling. Pip is an Indian pitta: "Navrang" (nine colours) in Hindi, and *pitta* itself is a Telugu word.
 
