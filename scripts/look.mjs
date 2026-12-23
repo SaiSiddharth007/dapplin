@@ -1,0 +1,9 @@
+// Screenshots of any set of screens, several at once. node scripts/look.mjs <outdir> [base] name:WxH:lang:hash[:wait] ...
+import { chromium } from 'playwright'; import { mkdirSync } from 'node:fs';
+const [out, base, ...jobs] = process.argv.slice(2); mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const one = async j => { const [name, wh, lang, hash = '', wait = '2500', done = ''] = j.split(':'), [width, height] = wh.split('x').map(Number); const c = await b.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: width < 900 }), p = await c.newPage(), er = []; p.setDefaultTimeout(20000);
+  p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && er.push(m.text())); p.on('response', r => r.status() >= 400 && er.push(r.status() + ' ' + r.url()));
+  if (lang) await p.addInitScript(([d, cls]) => { localStorage.setItem('dapplin.v1', JSON.stringify({ met: true, music: false, cls, done: d ? Object.fromEntries(d.split(',').map(k => [k, { n: 1, s: 3, t: 1, due: 9e15 }])) : {} })); }, [done, +(process.env.CLS || 2)]);
+  await p.goto(base + (hash ? '/#/' + hash : '/')); await p.waitForSelector('.door'); if (lang) { await p.click(`.door[lang=${lang}]`); } await p.waitForTimeout(+wait); await p.screenshot({ path: `${out}/${name}.png` }); await c.close(); return name + (er.length ? ' ERR ' + [...new Set(er)].slice(0, 4).join(' | ') : ' ok'); };
+const q = [...jobs]; await Promise.all(Array.from({ length: +(process.env.N || 5) }, async () => { while (q.length) { const j = q.shift(); console.log(await one(j).catch(e => j + ' FAIL ' + e.message.slice(0, 200))); } })); await b.close();

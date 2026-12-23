@@ -1,0 +1,30 @@
+{
+  "name": "dapplin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dapplin: a free, voice-guided 3D learning world for primary school children, in English, Hindi and Telugu.",
+  "scripts": {
+    "dev": "vite",
+    "pics": "node scripts/pics.mjs",
+    "lines": "vite build --config scripts/lines.config.ts --logLevel warn && node .tmp/lines.js",
+    "voices": "npm run lines && .venv/bin/python scripts/voices.py",
+    "build": "tsc --noEmit && vite build && node scripts/finish.mjs",
+    "check": "npm run lines && node scripts/check.mjs",
+    "preview": "vite preview --port 4180",
+    "deploy:cloudflare": "npm run build && npx wrangler pages deploy dist --project-name dapplin"
+  },
+  "dependencies": {
+    "preact": "^11.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource-variable/baloo-tammudu-2": "^5.3.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

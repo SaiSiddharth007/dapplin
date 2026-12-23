@@ -1,0 +1,29 @@
+import { useEffect, useState } from 'preact/hooks';
+import { at, type T3 } from '../core/types';
+import { save, set, useSave } from '../core/store';
+import { music } from '../core/audio';
+
+/** For parents and teachers: settings, offline packs, privacy and the thinking behind Dapplin. */
+export function Grown() {
+  const s = useSave(), m = s.medium, x = (e: string, h: string, t: string) => at([e, h, t] as T3, m), [p, setP] = useState<number | null>(null), [note, setNote] = useState(''), [wipe, setWipe] = useState(false);
+  const [credits, setCredits] = useState<{ word: string; author: string; licence: string; url: string }[]>([]);
+  useEffect(() => { fetch('/p/credits.json').then(r => r.json()).then(setCredits).catch(() => {}); }, []);
+  async function pack() {
+    if (p !== null) return; setNote(''); setP(0);
+    try {
+      const list: string[] = await (await fetch(`/v/pack-${m}.json`)).json(), pics: string[] = await (await fetch('/p/pack.json')).json(), urls = [...pics, ...list.map(k => `/v/${k}.mp3`)], c = await caches.open('dapplin-media-1'); let done = 0, bad = 0, i = 0;
+      await Promise.all(Array.from({ length: 6 }, async () => { while (i < urls.length) { const u = urls[i++]; try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) await c.put(u, r); else bad++; } } catch { bad++; } done++; if (done % 20 === 0) setP(Math.round(done / urls.length * 100)); } }));
+      setNote(bad ? x(`${bad} files could not be saved. Tap again to finish.`, `${bad} फ़ाइलें सेव नहीं हुईं। पूरा करने के लिए फिर दबाएँ।`, `${bad} ఫైళ్ళు సేవ్ కాలేదు. పూర్తి చేయడానికి మళ్ళీ నొక్కండి.`) : x('Saved. Dapplin now works on this device without internet.', 'सेव हो गया। अब यह बिना इंटरनेट भी चलेगा।', 'సేవ్ అయింది. ఇప్పుడు ఇంటర్నెట్ లేకుండా కూడా పనిచేస్తుంది.'));
+    } catch { setNote(x('Could not start. Check the internet connection and try again.', 'शुरू नहीं हो सका। इंटरनेट देखकर फिर कोशिश करें।', 'మొదలు కాలేదు. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి.')); }
+    setP(null);
+  }
+  const Sw = ({ k, l }: { k: 'music' | 'voice' | 'calm'; l: string }) => <label class="sw"><span>{l}</span><input type="checkbox" checked={s[k]} onChange={e => { set({ [k]: (e.target as HTMLInputElement).checked }); if (k === 'music') music(save.music); }} /><i /></label>;
+  return <main class="grown"><h1>{x('For grown-ups', 'बड़ों के लिए', 'పెద్దల కోసం')}</h1>
+    <section><h3>{x('Settings', 'सेटिंग', 'సెట్టింగ్‌లు')}</h3><Sw k="voice" l={x('Pip’s voice', 'पिप की आवाज़', 'పిప్ గొంతు')} /><Sw k="music" l={x('Music', 'संगीत', 'సంగీతం')} /><Sw k="calm" l={x('Calm mode: less movement', 'शांत मोड: कम हलचल', 'ప్రశాంత మోడ్: తక్కువ కదలిక')} /></section>
+    <section><h3>{x('Use without internet', 'बिना इंटरनेट', 'ఇంటర్నెట్ లేకుండా')}</h3><p>{x('Save every voice and picture for the chosen language on this device. Best done once on school Wi-Fi. It needs about 45 MB.', 'चुनी हुई भाषा की सारी आवाज़ें और चित्र इस डिवाइस पर सेव करें। लगभग 45 MB चाहिए।', 'ఎంచుకున్న భాషలోని అన్ని గొంతులు, బొమ్మలు ఈ పరికరంలో సేవ్ చేయండి. దాదాపు 45 MB కావాలి.')}</p><button class="plain" disabled={p !== null} onClick={pack}>{p === null ? x('Save for offline', 'ऑफ़लाइन के लिए सेव करें', 'ఆఫ్‌లైన్ కోసం సేవ్ చేయండి') : x(`Saving ${p}%`, `सेव हो रहा है ${p}%`, `సేవ్ అవుతోంది ${p}%`)}</button>{note && <p role="status"><b>{note}</b></p>}</section>
+    <section><h3>{x('How to help your child', 'बच्चे की मदद कैसे करें', 'మీ బిడ్డకు ఎలా సహాయపడాలి')}</h3><p>{x('Ten to fifteen minutes a day is plenty. Sit together when you can, ask "what did Pip teach you?", and try the Good Heart missions as a family.', 'रोज़ दस से पंद्रह मिनट काफ़ी हैं। जब हो सके साथ बैठें, पूछें "पिप ने क्या सिखाया?" और अच्छे दिल के मिशन परिवार के साथ करें।', 'రోజుకు పది నుండి పదిహేను నిమిషాలు చాలు. వీలైనప్పుడు కలిసి కూర్చోండి, "పిప్ ఏం నేర్పింది?" అని అడగండి. మంచి మనసు పనులను కుటుంబంతో చేయండి.')}</p></section>
+    <section><h3>{x('Privacy', 'निजता', 'గోప్యత')}</h3><p>{x('No sign-up, no adverts, no tracking, no cost. Progress is kept only on this device and is never sent to anyone.', 'न साइन-अप, न विज्ञापन, न ट्रैकिंग, न कोई शुल्क। प्रगति सिर्फ़ इसी डिवाइस पर रहती है।', 'సైన్-అప్ లేదు, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, ఖర్చు లేదు. ప్రగతి ఈ పరికరంలోనే ఉంటుంది.')}</p></section>
+    <section><h3>{x('About', 'परिचय', 'గురించి')}</h3><p>{x('Pip is an Indian pitta, a small bird called Navrang, "nine colours", in Hindi. The word pitta itself comes from Telugu. Voices are computer generated. 3D animals and objects: Kenney, CC0. Lettering: Baloo by Ek Type, Open Font Licence. Photographs come from Wikimedia Commons.', 'पिप एक भारतीय पिट्टा है, जिसे हिंदी में नवरंग कहते हैं। पिट्टा शब्द तेलुगु से आया है। आवाज़ें कंप्यूटर से बनी हैं। 3D जानवर: Kenney, CC0। अक्षर: Baloo, Ek Type, OFL। तस्वीरें: Wikimedia Commons।', 'పిప్ ఒక పొన్నంగి పిట్ట. దీన్ని హిందీలో నవరంగ్ అంటారు. pitta అనే పదం తెలుగు నుండే వచ్చింది. గొంతులు కంప్యూటర్‌తో చేసినవి. 3D జంతువులు: Kenney, CC0. అక్షరాలు: Baloo, Ek Type, OFL. ఫొటోలు: Wikimedia Commons.')}</p><details><summary>{x('Photo credits', 'तस्वीरों का श्रेय', 'ఫొటోల వివరాలు')}</summary><ul class="credits">{credits.map(c => <li><a href={c.url} target="_blank" rel="noopener noreferrer">{c.word}</a>: {c.author || 'unknown'}, {c.licence}</li>)}</ul></details></section>
+    <section><h3>{x('Start again', 'फिर से शुरू', 'మళ్ళీ మొదలు')}</h3>{wipe ? <p><b>{x('Erase all stars and toys on this device? This cannot be undone.', 'इस डिवाइस के सारे सितारे और खिलौने मिटाएँ? यह वापस नहीं होगा।', 'ఈ పరికరంలోని నక్షత్రాలు, బొమ్మలు అన్నీ తొలగించాలా? తిరిగి రావు.')}</b> <button class="plain red" onClick={() => { set({ done: {}, met: false }); setWipe(false); }}>{x('Erase', 'मिटाएँ', 'తొలగించు')}</button> <button class="plain" onClick={() => setWipe(false)}>{x('Keep', 'रहने दें', 'ఉంచు')}</button></p> : <button class="plain" onClick={() => setWipe(true)}>{x('Erase progress', 'प्रगति मिटाएँ', 'ప్రగతిని తొలగించు')}</button>}</section>
+  </main>;
+}
