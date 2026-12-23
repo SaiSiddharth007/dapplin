@@ -3,7 +3,7 @@ import { save } from '../core/store';
 import { Icon, colour, skin, tx } from './bits';
 import { Pip } from './pip';
 
-const SITE = 'https://meesala-prasadarao.vercel.app', LINKEDIN = 'https://www.linkedin.com/in/prasada-rao-meesala-46678b67/';
+export const SITE = 'https://meesala-prasadarao.vercel.app', LINKEDIN = 'https://www.linkedin.com/in/prasada-rao-meesala-46678b67/';
 const NAME: T3 = ['Meesala Prasada Rao', 'मीसाला प्रसाद राव', 'మీసాల ప్రసాద రావు'];
 const ROLE: T3 = ['SGT Teacher and State Resource Person', 'एस.जी.टी. शिक्षक और स्टेट रिसोर्स पर्सन', 'ఎస్.జి.టి. ఉపాధ్యాయుడు, స్టేట్ రిసోర్స్ పర్సన్'];
 const SCHOOL: T3 = ['MPPS, Patharega, RB Puram, Vizianagaram', 'एम.पी.पी.एस., पाथरेगा, आर.बी. पुरम, विजयनगरम', 'ఎం.పి.పి.ఎస్., పాతరేగ, ఆర్.బి. పురం, విజయనగరం'];
